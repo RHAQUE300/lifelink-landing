@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#eef3fb" />
+  <link rel="icon" type="image/webp" href="https://raw.githubusercontent.com/RHAQUE300/LifeLink/main/lifelink-logo.webp" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/RHAQUE300/LifeLink/main/lifelink-icon-192.png" />
   <meta name="description" content="LifeLink brings your digital day together. Link your day, your way." />
   <title>LifeLink — Link your day, your way.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -699,7 +701,7 @@
         <a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#about">About</a>
       </nav>
       <div class="nav-actions">
-        <a class="login" href="https://rhaque300.github.io/LifeLink/#/login" >Log in</a>
+        <a class="login" href="https://rhaque300.github.io/LifeLink/#/login" data-desktop-first="true" >Log in</a>
         <a class="btn btn-primary" href="https://rhaque300.github.io/LifeLink/#/signup" >Get started <span aria-hidden="true">↗</span></a>
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">☰</button>
       </div>
@@ -708,7 +710,7 @@
       <a href="#features">Features</a>
       <a href="#how-it-works">How it works</a>
       <a href="#about">About</a>
-      <a href="https://rhaque300.github.io/LifeLink/#/login" >Log in</a>
+      <a href="https://rhaque300.github.io/LifeLink/#/login" data-desktop-first="true" >Log in</a>
     </div>
   </div>
 
@@ -776,14 +778,48 @@
   <footer>
     <div class="wrap footer-inner">
       <div><span class="footer-brand">LifeLink</span><span> &nbsp;·&nbsp; Link your day, your way.</span></div>
-      <div class="footer-links"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="https://rhaque300.github.io/LifeLink/#/login" >Log in</a></div>
+      <div class="footer-links"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="https://rhaque300.github.io/LifeLink/#/login" data-desktop-first="true" >Log in</a></div>
       <div>© <span id="year"></span> LifeLink</div>
     </div>
   </footer>
 
   <script>
-    // Real LifeLink authentication destinations are linked directly from the page.
+    // LifeLink authentication destinations.
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Get Started always uses web sign-up. Log In tries the installed LifeLink
+    // desktop protocol first, then falls back to web sign-in if no app handoff occurs.
+    document.querySelectorAll('a[data-desktop-first="true"]').forEach(link => {
+      let handoffStarted = false;
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        if (handoffStarted) return;
+        handoffStarted = true;
+        const fallbackUrl = link.href;
+        let completed = false;
+        const finishHandoff = () => { completed = true; };
+        window.addEventListener('pagehide', finishHandoff, { once: true });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') finishHandoff();
+        }, { once: true });
+        window.addEventListener('blur', finishHandoff, { once: true });
+        const timer = window.setTimeout(() => {
+          if (!completed) window.location.href = fallbackUrl;
+          handoffStarted = false;
+        }, 1800);
+        try {
+          const frame = document.createElement('iframe');
+          frame.style.display = 'none';
+          frame.setAttribute('aria-hidden', 'true');
+          frame.src = 'lifelink://open/apps';
+          document.body.appendChild(frame);
+          window.setTimeout(() => frame.remove(), 2500);
+        } catch {
+          window.clearTimeout(timer);
+          window.location.href = fallbackUrl;
+        }
+      });
+    });
 
     // Two-way scroll reveal animations via IntersectionObserver
     const revealEls = document.querySelectorAll('.reveal');
