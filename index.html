@@ -699,8 +699,8 @@
         <a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#about">About</a>
       </nav>
       <div class="nav-actions">
-        <a class="login" href="#login" data-demo="login">Log in</a>
-        <a class="btn btn-primary" href="#signup" data-demo="signup">Get started <span aria-hidden="true">↗</span></a>
+        <a class="login" href="https://rhaque300.github.io/LifeLink/#/login" >Log in</a>
+        <a class="btn btn-primary" href="https://rhaque300.github.io/LifeLink/#/signup" >Get started <span aria-hidden="true">↗</span></a>
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">☰</button>
       </div>
     </header>
@@ -708,7 +708,7 @@
       <a href="#features">Features</a>
       <a href="#how-it-works">How it works</a>
       <a href="#about">About</a>
-      <a href="#login" data-demo="login">Log in</a>
+      <a href="https://rhaque300.github.io/LifeLink/#/login" >Log in</a>
     </div>
   </div>
 
@@ -719,7 +719,7 @@
         <h1>Link your day,<br><span class="gradient-text">your way.</span></h1>
         <p class="hero-copy">Your digital life is spread across a dozen apps. LifeLink brings it together — helping you stay organised, see what matters and make more room for your day.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#signup" data-demo="signup">Get started <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="https://rhaque300.github.io/LifeLink/#/signup" >Get started <span aria-hidden="true">→</span></a>
           <a class="btn btn-quiet" href="#features">Explore LifeLink</a>
         </div>
         <div class="micro-note">One connected space for the things that move your day forward.</div>
@@ -768,7 +768,7 @@
         <div class="kicker">Make room for what matters</div>
         <h2>Bring your digital day together.</h2>
         <p>One place to connect the tools you use and the things you need to get done.</p>
-        <a class="btn btn-primary" href="#signup" data-demo="signup">Get started with LifeLink <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="https://rhaque300.github.io/LifeLink/#/signup" >Get started with LifeLink <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
@@ -776,24 +776,16 @@
   <footer>
     <div class="wrap footer-inner">
       <div><span class="footer-brand">LifeLink</span><span> &nbsp;·&nbsp; Link your day, your way.</span></div>
-      <div class="footer-links"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#login" data-demo="login">Log in</a></div>
+      <div class="footer-links"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="https://rhaque300.github.io/LifeLink/#/login" >Log in</a></div>
       <div>© <span id="year"></span> LifeLink</div>
     </div>
   </footer>
 
   <script>
-    // Demo-only destinations. Replace these with the real LifeLink auth URLs when ready.
+    // Real LifeLink authentication destinations are linked directly from the page.
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.querySelectorAll('[data-demo]').forEach(link => {
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        const destination = link.dataset.demo === 'signup' ? 'Sign up' : 'Log in';
-        alert(`${destination} destination is a placeholder for this landing-page mockup. We can connect it to LifeLink authentication when the page is ready.`);
-      });
-    });
 
     // Two-way scroll reveal animations via IntersectionObserver
-    // Animates in when entering the viewport and resets when leaving so it replays every time you scroll up or down.
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
