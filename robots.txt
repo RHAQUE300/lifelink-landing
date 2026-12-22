@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rhaque300.github.io/lifelink-landing/sitemap.xml
