@@ -6,8 +6,31 @@
   <meta name="theme-color" content="#eef3fb" />
   <link rel="icon" type="image/webp" href="https://raw.githubusercontent.com/RHAQUE300/LifeLink/main/lifelink-logo.webp" />
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/RHAQUE300/LifeLink/main/lifelink-icon-192.png" />
-  <meta name="description" content="LifeLink brings your digital day together. Link your day, your way." />
+  <meta name="description" content="LifeLink is a unified digital workspace that brings supported apps, tasks, calendar activity and AI assistance into one connected place." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://rhaque300.github.io/lifelink-landing/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LifeLink" />
+  <meta property="og:title" content="LifeLink — Link your day, your way." />
+  <meta property="og:description" content="Bring supported apps, tasks, calendar activity and AI assistance into one connected digital workspace." />
+  <meta property="og:url" content="https://rhaque300.github.io/lifelink-landing/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/RHAQUE300/LifeLink/main/lifelink-logo.webp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LifeLink — Link your day, your way." />
+  <meta name="twitter:description" content="Bring your digital day together in one connected workspace." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/RHAQUE300/LifeLink/main/lifelink-logo.webp" />
   <title>LifeLink — Link your day, your way.</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LifeLink",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "url": "https://rhaque300.github.io/lifelink-landing/",
+    "description": "LifeLink is a unified digital workspace designed to bring supported apps, tasks, calendar activity and AI assistance into one connected place."
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -481,25 +504,19 @@
     .footer-links { display: flex; gap: 22px; }
     .footer-links a:hover { color: var(--text); }
 
-    /* Two-way Scroll Reveal Animations (re-triggers every time you scroll in or out) */
+    /* Keep all meaningful content visible without JavaScript.
+       Reveal classes remain available for progressive visual enhancement. */
     .reveal {
-      opacity: 0;
-      transform: translateY(28px) scale(0.985);
+      opacity: 1;
+      transform: none;
       transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
-      will-change: opacity, transform;
     }
-    .reveal.reveal-left {
-      transform: translateX(-28px);
-    }
-    .reveal.reveal-right {
-      transform: translateX(28px);
-    }
-    .reveal.reveal-zoom {
-      transform: scale(0.94) translateY(20px);
-    }
+    .reveal.reveal-left,
+    .reveal.reveal-right,
+    .reveal.reveal-zoom,
     .reveal.is-visible {
       opacity: 1;
-      transform: translate(0, 0) scale(1);
+      transform: none;
     }
 
     .feature, .step, .cta, .float-card, .eyebrow, .btn-quiet {
@@ -719,7 +736,7 @@
       <div class="hero-content reveal reveal-left">
         <div class="eyebrow"><span class="eyebrow-dot"></span> A more connected way to work and live</div>
         <h1>Link your day,<br><span class="gradient-text">your way.</span></h1>
-        <p class="hero-copy">Your digital life is spread across a dozen apps. LifeLink brings it together — helping you stay organised, see what matters and make more room for your day.</p>
+        <p class="hero-copy">LifeLink is a unified digital workspace that brings your supported apps, tasks, calendar activity and AI assistance into one place. Spend less time switching between tools, get a clearer view of what needs attention and make more room for your day.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://rhaque300.github.io/LifeLink/#/signup" >Get started <span aria-hidden="true">→</span></a>
           <a class="btn btn-quiet" href="#features">Explore LifeLink</a>
@@ -742,7 +759,7 @@
 
     <section class="section" id="features">
       <div class="wrap">
-        <div class="section-head reveal"><div class="kicker">A clearer picture</div><h2>Less app-hopping.<br><span class="gradient-text">More getting-things-done.</span></h2><p>LifeLink is designed to bring the moving parts of your digital day into one place, so you can focus on what matters.</p></div>
+        <div class="section-head reveal"><div class="kicker">A clearer picture</div><h2>Less app-hopping.<br><span class="gradient-text">More getting-things-done.</span></h2><p>LifeLink connects the parts of your digital routine that usually live in separate apps. Its workspace brings supported services, useful information and everyday actions into a more organised view, while LifeLink AI can help you work with the context available in your workspace.</p></div>
         <div class="feature-grid">
           <article class="feature reveal" style="transition-delay: 0ms;"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/><path d="m15 17 2 2 4-4"/></svg></div><h3>Task bubbles</h3><p>Bring actions and reminders into view, organised around what needs your attention.</p></article>
           <article class="feature reveal" style="transition-delay: 80ms;"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><path d="M8 8c1.5-2 6.5-2 8 0s1.5 6 0 8-6.5 2-8 0-1.5-6 0-8Z"/><path d="m9.5 12 1.7 1.7 3.5-3.5"/></svg></div><h3>AI that works with your day</h3><p>A helpful assistant connected to your LifeLink workspace, ready to help you make sense of the busy bits.</p></article>
@@ -756,7 +773,7 @@
 
     <section class="flow-section" id="how-it-works">
       <div class="wrap">
-        <div class="section-head reveal"><div class="kicker">Simple by design</div><h2>Your day, in sync.</h2><p>A more connected routine starts with a few simple steps.</p></div>
+        <div class="section-head reveal"><div class="kicker">Simple by design</div><h2>Your day, in sync.</h2><p>Start by connecting the services you use, organise the information and actions that matter, then work from one clearer view. Available integrations and features depend on the services connected to your LifeLink account.</p></div>
         <div class="flow">
           <div class="step reveal" style="transition-delay: 0ms;"><div class="step-number">01</div><h3>Connect</h3><p>Bring your supported apps and accounts into your LifeLink space.</p></div>
           <div class="step reveal" style="transition-delay: 100ms;"><div class="step-number">02</div><h3>Organise</h3><p>See your information, tasks and activity in one clearer view.</p></div>
