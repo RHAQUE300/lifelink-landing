@@ -926,8 +926,23 @@
           }
 
           if (installer) {
-            downloadStatus.textContent = 'Detected ' + deviceLabel + '. Starting the matching free installer…';
-            window.location.href = 'https://github.com/RHAQUE300/LifeLink/releases/latest/download/' + installer;
+            downloadStatus.textContent = 'Detected ' + deviceLabel + '. Checking GitHub for the latest installer…';
+
+            // Resolve the asset from GitHub's live latest-release API on every click.
+            // This avoids pinning the landing page to a particular app version.
+            const response = await fetch('https://api.github.com/repos/RHAQUE300/LifeLink/releases/latest', {
+              headers: { 'Accept': 'application/vnd.github+json' },
+              cache: 'no-store'
+            });
+            if (!response.ok) throw new Error('Could not retrieve the latest GitHub release.');
+            const release = await response.json();
+            const asset = Array.isArray(release.assets)
+              ? release.assets.find(item => item.name === installer && item.state === 'uploaded' && item.browser_download_url)
+              : null;
+
+            if (!asset) throw new Error('The latest release does not contain the matching installer.');
+            downloadStatus.textContent = 'Found LifeLink ' + (release.tag_name || 'latest') + ' for ' + deviceLabel + '. Starting download…';
+            window.location.href = asset.browser_download_url;
           } else {
             downloadStatus.textContent = 'We could not safely identify a supported Windows installer for this device. Opening all available downloads instead.';
             window.location.href = releasesUrl;
