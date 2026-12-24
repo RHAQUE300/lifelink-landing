@@ -814,21 +814,15 @@
     <section class="wrap download-section" id="download" aria-labelledby="download-title">
       <div class="download-panel reveal">
         <div class="kicker">Take LifeLink with you</div>
-        <h2 id="download-title">Download the LifeLink app.</h2>
-        <p class="download-copy">Get the free Windows desktop app and bring your connected workspace onto your computer. Choose the installer for your device, or explore the portable builds.</p>
+        <h2 id="download-title">Get LifeLink on your device.</h2>
+        <p class="download-copy">One click. LifeLink checks your device and sends you the matching Windows installer automatically.</p>
         <div class="download-actions">
-          <a class="btn btn-primary" href="https://github.com/RHAQUE300/LifeLink/releases/latest/download/LifeLink-Setup-win-x64.exe"> <span aria-hidden="true">↓</span> Download for Windows (64-bit)</a>
-          <a class="btn btn-quiet" href="https://github.com/RHAQUE300/LifeLink/releases/latest">All downloads &amp; release notes</a>
+          <a class="btn btn-primary" id="smartDownload" href="https://github.com/RHAQUE300/LifeLink/releases/latest" aria-describedby="downloadStatus">
+            <span aria-hidden="true">↓</span> Download the app
+          </a>
         </div>
-        <div class="download-options" aria-label="Other Windows downloads">
-          <span>Other Windows versions:</span>
-          <a href="https://github.com/RHAQUE300/LifeLink/releases/latest/download/LifeLink-Setup-win-arm64.exe">ARM64 installer</a>
-          <a href="https://github.com/RHAQUE300/LifeLink/releases/latest/download/LifeLink-Setup-win-x86.exe">32-bit installer</a>
-          <a href="https://github.com/RHAQUE300/LifeLink/releases/latest/download/LifeLink-Portable-win-x64.zip">Portable x64</a>
-          <a href="https://github.com/RHAQUE300/LifeLink/releases/latest/download/LifeLink-Portable-win-arm64.zip">Portable ARM64</a>
-          <a href="https://github.com/RHAQUE300/LifeLink/releases/latest/download/LifeLink-Portable-win-x86.zip">Portable x86</a>
-        </div>
-        <p class="download-note">Free to download. Windows builds are currently available; other platforms are not listed until a release is published.</p>
+        <p class="download-note" id="downloadStatus" role="status" aria-live="polite">Free to download. Your device type is checked only when you click the button.</p>
+        <p class="download-fallback"><a href="https://github.com/RHAQUE300/LifeLink/releases/latest">Need another version? View all downloads and release notes.</a></p>
       </div>
     </section>
   </main>
@@ -878,6 +872,78 @@
         }
       });
     });
+
+    // Smart LifeLink download: detect Windows CPU architecture and select
+    // the matching installer. Unknown devices go to the releases page safely.
+    const smartDownload = document.getElementById('smartDownload');
+    const downloadStatus = document.getElementById('downloadStatus');
+    if (smartDownload && downloadStatus) {
+      smartDownload.addEventListener('click', async event => {
+        event.preventDefault();
+        if (smartDownload.dataset.checking === 'true') return;
+        smartDownload.dataset.checking = 'true';
+        smartDownload.setAttribute('aria-busy', 'true');
+        smartDownload.innerHTML = '<span aria-hidden="true">…</span> Checking your device';
+
+        const releasesUrl = 'https://github.com/RHAQUE300/LifeLink/releases/latest';
+        let installer = null;
+        let deviceLabel = '';
+
+        try {
+          const ua = navigator.userAgent || '';
+          const uaData = navigator.userAgentData;
+          let platform = uaData && uaData.platform ? uaData.platform : '';
+          let architecture = '';
+          let bitness = '';
+
+          if (uaData && typeof uaData.getHighEntropyValues === 'function') {
+            try {
+              const details = await uaData.getHighEntropyValues(['architecture', 'bitness']);
+              architecture = (details.architecture || '').toLowerCase();
+              bitness = String(details.bitness || '');
+              platform = details.platform || platform;
+            } catch (_) {
+              // Fall back to explicit platform and user-agent hints below.
+            }
+          }
+
+          const isWindows = /windows/i.test(platform) || /Windows NT|Win64|WOW64/i.test(ua);
+          if (isWindows) {
+            const arm = /arm/i.test(architecture) || /ARM64|AArch64/i.test(ua);
+            const is64Bit = bitness === '64' || /x86_64|x86-64|Win64|WOW64|Windows NT 10\./i.test(ua);
+            const is32Bit = bitness === '32' || /Win32|i[3-6]86/i.test(architecture);
+
+            if (arm) {
+              installer = 'LifeLink-Setup-win-arm64.exe';
+              deviceLabel = 'Windows ARM64';
+            } else if (is64Bit || architecture === 'x86_64') {
+              installer = 'LifeLink-Setup-win-x64.exe';
+              deviceLabel = 'Windows 64-bit';
+            } else if (is32Bit) {
+              installer = 'LifeLink-Setup-win-x86.exe';
+              deviceLabel = 'Windows 32-bit';
+            }
+          }
+
+          if (installer) {
+            downloadStatus.textContent = 'Detected ' + deviceLabel + '. Starting the matching free installer…';
+            window.location.href = 'https://github.com/RHAQUE300/LifeLink/releases/latest/download/' + installer;
+          } else {
+            downloadStatus.textContent = 'We could not safely identify a supported Windows installer for this device. Opening all available downloads instead.';
+            window.location.href = releasesUrl;
+          }
+        } catch (_) {
+          downloadStatus.textContent = 'Automatic detection was unavailable. Opening all available downloads instead.';
+          window.location.href = releasesUrl;
+        } finally {
+          window.setTimeout(() => {
+            smartDownload.dataset.checking = 'false';
+            smartDownload.removeAttribute('aria-busy');
+            smartDownload.innerHTML = '<span aria-hidden="true">↓</span> Download the app';
+          }, 2500);
+        }
+      });
+    }
 
     // Two-way scroll reveal animations via IntersectionObserver
     const revealEls = document.querySelectorAll('.reveal');
